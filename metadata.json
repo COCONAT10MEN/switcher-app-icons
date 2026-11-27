@@ -1,8 +1,8 @@
 {
   "id": "switcher-app-icons",
   "name": "Alt+Tab App Icons",
-  "description": "Shows each app's icon next to the window name in the Alt+Tab switcher, in both the Grid and Carousel layouts. Re-applies itself after Caelestia updates.",
-  "icon": "tab",
+  "description": "Adds app icons next to window titles in the Alt+Tab switcher, using your icon theme. Works in both the Grid and Carousel layouts.",
+  "icon": "icon.svg",
   "version": "1.0.0",
   "repository": "https://github.com/COCONAT10MEN/switcher-app-icons",
   "caelestiaTested": "2.7.6",

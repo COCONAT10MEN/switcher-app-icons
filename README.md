@@ -1,6 +1,8 @@
 <div align="center">
 
-# switcher-app-icons
+<img src="assets/icon.svg" width="80" alt="Alt+Tab App Icons icon" />
+
+# Alt+Tab App Icons
 
 [![Caelestia KDE](https://img.shields.io/badge/Caelestia_KDE-2.7.6_tested-9bd0cc?style=for-the-badge&labelColor=101418)](https://github.com/caelestia-kde/caelestia)
 [![KDE Plasma](https://img.shields.io/badge/Plasma_6-1D99F3?logo=kde&logoColor=white&style=for-the-badge&labelColor=101418)](https://kde.org/plasma-desktop)
@@ -9,57 +11,56 @@
 
 </div>
 
-> [!NOTE]
-> ✅ **Tested and working on Caelestia KDE 2.7.6** (Plasma 6.8.3). When a Caelestia update moves
-> things around a little, the plugin adapts on its own. If it can't do that safely, it switches
-> itself off, Caelestia keeps working as stock, and it looks for a fixed version right away.
+> ✅ Tested and working on Caelestia KDE 2.7.6 (Plasma 6.8.3).
 
-Puts the app icon next to the window name in Caelestia's Alt+Tab switcher, like every other
-switcher out there. Stock Caelestia only shows the title.
+A Caelestia plugin that adds app icons to the Alt+Tab switcher. Stock Caelestia only shows the
+window title, so this puts the app's icon in front of it, like most other switchers do.
 
-Works in both layouts: **Grid** (icon in the name bar on the selected window) and **Carousel**
-(icon next to the name under each preview). The icons come from your icon theme, the same
-ones your taskbar shows, so if you use an icon pack it shows up here too.
+It works with both switcher layouts, Grid and Carousel. The icons come from your icon theme,
+so they're the same ones your taskbar shows.
 
 ## Install
 
-Grab the zip from the [latest release](https://github.com/COCONAT10MEN/switcher-app-icons/releases/latest), unzip it and double-click
-**Install** inside. That's it.
+Download the zip from the [latest release](https://github.com/COCONAT10MEN/switcher-app-icons/releases/latest),
+unzip it and double-click **Install**.
 
-Or paste this into Caelestia's *Settings → Plugins*:
+You can also paste this into Caelestia's *Settings → Plugins*:
 
 ```
 https://github.com/COCONAT10MEN/switcher-app-icons
 ```
 
-On first start it patches the switcher and restarts the shell once by itself.
+After it's installed, the shell restarts once on its own so the change takes effect.
 
-### Updating
+## Updates
 
-It checks for new releases about once a day, and right away after Caelestia updates. When
-one's out you get a notification: hit **Update**, or **Skip this one**. There's also an update
-badge on its row in *Settings → Plugins*. It never updates by itself, and right after an update
-there's an **Undo** in case something breaks.
+The plugin checks for new releases about once a day, and again after Caelestia updates. When
+there's one you get a notification where you can update or skip it, and there's an update
+button on the plugin in *Settings → Plugins*. It never updates without asking, and you can undo
+an update right after installing it.
 
 ## Uninstall
 
-Put the switcher back to stock, then remove the plugin in *Settings → Plugins*:
+Put the switcher back to stock first:
 
 ```bash
 python3 ~/.config/caelestia/plugins/switcher-app-icons/patch.py revert ~/.config/quickshell/caelestia
 ```
 
-Restart Caelestia afterwards (or just log out and back in).
+Then remove the plugin in *Settings → Plugins* and restart Caelestia (logging out and back in
+works too).
 
 ## How it works
 
-Caelestia's plugin API has no hook for the switcher, so the plugin makes a small edit to two
-files, `WindowSwitcherTile.qml` (Grid) and `WindowSwitcherItem.qml` (Carousel). Every edit is
-wrapped in marker comments that keep the original text, so `revert` puts the files back byte
-for byte. If Caelestia ever fails to start right after a patch, it undoes itself within about
-half a minute.
+Caelestia's plugin system has no hook for the switcher, so the plugin edits two of its files:
+`WindowSwitcherTile.qml` (Grid) and `WindowSwitcherItem.qml` (Carousel). Each edit is marked and
+keeps a copy of the original text, so it can be undone exactly.
+
+It re-applies the edit after Caelestia updates. If an update changes those files too much, the
+plugin turns itself off and leaves the switcher as it is. If Caelestia fails to start right after
+the plugin changes something, the change is undone automatically.
 
 ## License
 
-MIT. Free to use, change and share. If you build on it, a credit to
-[COCONAT10MEN](https://github.com/COCONAT10MEN) is appreciated.
+MIT. You're free to use, change and share it. If you build something on top of it, please
+credit [COCONAT10MEN](https://github.com/COCONAT10MEN).
