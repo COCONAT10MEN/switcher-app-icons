@@ -18,7 +18,8 @@ Puts the app icon next to the window name in Caelestia's Alt+Tab switcher, like 
 switcher out there. Stock Caelestia only shows the title.
 
 Works in both layouts: **Grid** (icon in the name bar on the selected window) and **Carousel**
-(icon next to the name under each preview). It uses the same icons as your taskbar.
+(icon next to the name under each preview). The icons come from your icon theme, the same
+ones your taskbar shows, so if you use an icon pack it shows up here too.
 
 ## Install
 

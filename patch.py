@@ -27,7 +27,7 @@ import sys
 import tempfile
 
 TAG = "switcher-app-icons"
-VERSION = "1"
+VERSION = "2"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -48,8 +48,27 @@ BLOCK_RE = re.compile(
 TILE = "modules/launcher/items/WindowSwitcherTile.qml"
 ITEM = "modules/launcher/items/WindowSwitcherItem.qml"
 
+CLOSE_FN = (
+    "    function closeWindow(): void {\n"
+    "        Windows.closeWindow(root.modelData.address);\n"
+    "    }\n"
+)
+
+# The icon the taskbar shows for this window: the app's desktop entry through
+# the user's icon theme, and the window's own icon only when there is no entry.
+THEMED_FN = CLOSE_FN + (
+    "\n"
+    "    function themedIcon(client: var): string {\n"
+    "        const cls = client.class || client.initialClass || \"\";\n"
+    "        const resolved = DockManager.resolveEntry(cls);\n"
+    "        return WinIcons.sourceFor(resolved.entry, cls, resolved.iconName, client.pid ?? 0);\n"
+    "    }\n"
+)
+
 # (file, exact original snippet, replacement). Snippets are whole lines.
 OPS = [
+    (TILE, CLOSE_FN, THEMED_FN),
+    (ITEM, CLOSE_FN, THEMED_FN),
     # Grid: the caption bar on the selected/hovered preview.
     (
         TILE,
@@ -70,7 +89,7 @@ OPS = [
         "            anchors.leftMargin: Tokens.padding.medium\n"
         "            anchors.verticalCenter: parent.verticalCenter\n"
         "            implicitSize: Math.round(label.implicitHeight * 1.3)\n"
-        "            source: root.modelData ? WinIcons.sourceForClient(root.modelData) : \"\"\n"
+        "            source: root.modelData ? root.themedIcon(root.modelData) : \"\"\n"
         "        }\n"
         "\n"
         "        StyledText {\n"
@@ -96,7 +115,7 @@ OPS = [
         "        anchors.rightMargin: Tokens.spacing.small\n"
         "        anchors.verticalCenter: label.verticalCenter\n"
         "        implicitSize: Math.round(label.implicitHeight * 1.2)\n"
-        "        source: root.modelData ? WinIcons.sourceForClient(root.modelData) : \"\"\n"
+        "        source: root.modelData ? root.themedIcon(root.modelData) : \"\"\n"
         "    }\n"
         "\n"
         "    StyledText {\n"
