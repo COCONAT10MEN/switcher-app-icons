@@ -19,6 +19,10 @@ window title, so this puts the app's icon in front of it, like most other switch
 It works with both switcher layouts, Grid and Carousel. The icons come from your icon theme,
 so they're the same ones your taskbar shows.
 
+![The Alt+Tab switcher before and after the plugin](assets/media/alttab-before-after.png)
+
+![Going through windows in Alt+Tab, each showing its app icon](assets/media/alttab-icons.gif)
+
 ## Install
 
 Download the zip from the [latest release](https://github.com/COCONAT10MEN/switcher-app-icons/releases/latest),
