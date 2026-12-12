@@ -60,7 +60,8 @@ THEMED_FN = CLOSE_FN + (
     "\n"
     "    function themedIcon(client: var): string {\n"
     "        const cls = client.class || client.initialClass || \"\";\n"
-    "        const resolved = DockManager.resolveEntry(cls);\n"
+    # Caelestia 2.8.0 renamed resolveEntry to _resolveEntry (same result).
+    "        const resolved = typeof DockManager.resolveEntry === \"function\" ? DockManager.resolveEntry(cls) : DockManager._resolveEntry(cls);\n"
     "        return WinIcons.sourceFor(resolved.entry, cls, resolved.iconName, client.pid ?? 0);\n"
     "    }\n"
 )
