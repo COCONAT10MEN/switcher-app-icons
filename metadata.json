@@ -3,9 +3,10 @@
   "name": "Alt+Tab App Icons",
   "description": "Adds app icons next to window titles in the Alt+Tab switcher, using your icon theme. Works in both the Grid and Carousel layouts.",
   "icon": "icon.svg",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "repository": "https://github.com/COCONAT10MEN/switcher-app-icons",
-  "caelestiaTested": "2.8.0",
+  "caelestiaTested": "3.0.0",
+  "caelestiaMinimum": "3.0.0",
   "type": "quickshell",
   "ui": "main.qml",
   "author": {

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Alt+Tab App Icons patcher.
 
-Caelestia's window switcher (Alt+Tab) shows each window's title but not the
-app's icon. The icon is already there (the shell loads it for the preview
-fallback), it just isn't drawn next to the name. The plugin API has no hook
-for the switcher, so this puts the icon in front of the title in both
-layouts, Grid and Carousel.
+Caelestia's window switcher (Alt+Tab) shows only each window's title in its
+Carousel layout, so this puts the app's icon in front of it. The Grid layout
+has icons since 3.0; there it only makes them follow the icon theme. The
+plugin API has no hook for the switcher.
 
 Every change is wrapped in marker comments that keep the original text
 (base64), so `revert` restores the files byte for byte. The plugin runs
@@ -27,7 +26,7 @@ import sys
 import tempfile
 
 TAG = "switcher-app-icons"
-VERSION = "2"
+VERSION = "3"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -48,65 +47,40 @@ BLOCK_RE = re.compile(
 TILE = "modules/launcher/items/WindowSwitcherTile.qml"
 ITEM = "modules/launcher/items/WindowSwitcherItem.qml"
 
-CLOSE_FN = (
-    "    function closeWindow(): void {\n"
-    "        Windows.closeWindow(root.modelData.address);\n"
-    "    }\n"
-)
-
 # The icon the taskbar shows for this window: the app's desktop entry through
 # the user's icon theme, and the window's own icon only when there is no entry.
-THEMED_FN = CLOSE_FN + (
+THEMED_FN = (
     "\n"
     "    function themedIcon(client: var): string {\n"
     "        const cls = client.class || client.initialClass || \"\";\n"
-    # Caelestia 2.8.0 renamed resolveEntry to _resolveEntry (same result).
-    "        const resolved = typeof DockManager.resolveEntry === \"function\" ? DockManager.resolveEntry(cls) : DockManager._resolveEntry(cls);\n"
+    "        const resolved = DockManager._resolveEntry(cls);\n"
     "        return WinIcons.sourceFor(resolved.entry, cls, resolved.iconName, client.pid ?? 0);\n"
+    "    }\n"
+)
+
+ACTIVATE_FN = (
+    "    function activate(): void {\n"
+    "        Windows.accept(modelData.key);\n"
     "    }\n"
 )
 
 # (file, exact original snippet, replacement). Snippets are whole lines.
 OPS = [
-    (TILE, CLOSE_FN, THEMED_FN),
-    (ITEM, CLOSE_FN, THEMED_FN),
-    # Grid: the caption bar on the selected/hovered preview.
+    # Grid: Caelestia 3.0 draws an icon here itself, but the one the window
+    # brings along; show the icon theme's instead, like the taskbar.
     (
         TILE,
-        "        height: label.implicitHeight + Tokens.padding.small * 2\n",
-        "        height: Math.max(label.implicitHeight, captionIcon.implicitSize) + Tokens.padding.small * 2\n",
+        "    readonly property string appIconSource: root.modelData ? WinIcons.sourceForClient(root.modelData) : \"\"\n",
+        "    readonly property string appIconSource: root.modelData ? root.themedIcon(root.modelData) : \"\"\n" + THEMED_FN + "\n",
     ),
-    (
-        TILE,
-        "        StyledText {\n"
-        "            id: label\n"
-        "\n"
-        "            anchors.fill: parent\n"
-        "            anchors.leftMargin: Tokens.padding.medium\n",
-        "        CachingIconImage {\n"
-        "            id: captionIcon\n"
-        "\n"
-        "            anchors.left: parent.left\n"
-        "            anchors.leftMargin: Tokens.padding.medium\n"
-        "            anchors.verticalCenter: parent.verticalCenter\n"
-        "            implicitSize: Math.round(label.implicitHeight * 1.3)\n"
-        "            source: root.modelData ? root.themedIcon(root.modelData) : \"\"\n"
-        "        }\n"
-        "\n"
-        "        StyledText {\n"
-        "            id: label\n"
-        "\n"
-        "            anchors.fill: parent\n"
-        "            anchors.leftMargin: Tokens.padding.medium + captionIcon.implicitSize + Tokens.spacing.small\n",
-    ),
+    (ITEM, ACTIVATE_FN, ACTIVATE_FN + THEMED_FN),
     # Carousel: the title under each preview. Icon and title stay centred as a pair.
     (
         ITEM,
         "    StyledText {\n"
         "        id: label\n"
         "\n"
-        "        anchors.top: previewBox.bottom\n"
-        "        anchors.topMargin: Tokens.spacing.small / 2\n"
+        "        y: Tokens.padding.large + root.list.previewHeight + Tokens.spacing.small / 2\n"
         "        anchors.horizontalCenter: parent.horizontalCenter\n"
         "        width: previewBox.maxW - Tokens.padding.medium * 2\n",
         "    CachingIconImage {\n"
@@ -117,13 +91,13 @@ OPS = [
         "        anchors.verticalCenter: label.verticalCenter\n"
         "        implicitSize: Math.round(label.implicitHeight * 1.2)\n"
         "        source: root.modelData ? root.themedIcon(root.modelData) : \"\"\n"
+        "        visible: label.visible\n"
         "    }\n"
         "\n"
         "    StyledText {\n"
         "        id: label\n"
         "\n"
-        "        anchors.top: previewBox.bottom\n"
-        "        anchors.topMargin: Tokens.spacing.small / 2\n"
+        "        y: Tokens.padding.large + root.list.previewHeight + Tokens.spacing.small / 2\n"
         "        anchors.horizontalCenter: parent.horizontalCenter\n"
         "        anchors.horizontalCenterOffset: (labelIcon.implicitSize + Tokens.spacing.small) / 2\n"
         "        width: Math.min(implicitWidth, previewBox.maxW - Tokens.padding.medium * 2 - labelIcon.implicitSize - Tokens.spacing.small)\n",

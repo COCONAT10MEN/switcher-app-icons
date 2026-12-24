@@ -4,20 +4,20 @@
 
 # Alt+Tab App Icons
 
-[![Caelestia KDE](https://img.shields.io/badge/Caelestia_KDE-2.8.0_tested-9bd0cc?style=for-the-badge&labelColor=101418)](https://github.com/caelestia-kde/caelestia)
+[![Caelestia KDE](https://img.shields.io/badge/Caelestia_KDE-3.0.0_tested-9bd0cc?style=for-the-badge&labelColor=101418)](https://github.com/caelestia-kde/caelestia)
 [![KDE Plasma](https://img.shields.io/badge/Plasma_6-1D99F3?logo=kde&logoColor=white&style=for-the-badge&labelColor=101418)](https://kde.org/plasma-desktop)
-[![Version](https://img.shields.io/badge/Version-1.0.1-9bd0cc?style=for-the-badge&labelColor=101418)](metadata.json)
+[![Version](https://img.shields.io/badge/Version-1.1.0-9bd0cc?style=for-the-badge&labelColor=101418)](metadata.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-9bd0cc?style=for-the-badge&labelColor=101418)](LICENSE)
 
 </div>
 
-> ✅ Tested and working on Caelestia KDE 2.8.0 (Plasma 6.8.4), and 2.7.6.
+> ✅ Tested and working on Caelestia KDE 3.0.0 (Plasma 6.8.4). On 2.8 or older? Use [v1.0.1](https://github.com/COCONAT10MEN/switcher-app-icons/releases/tag/v1.0.1).
 
-A Caelestia plugin that adds app icons to the Alt+Tab switcher. Stock Caelestia only shows the
-window title, so this puts the app's icon in front of it, like most other switchers do.
+A Caelestia plugin for the app icons in the Alt+Tab switcher. In the Carousel layout it puts the
+app's icon in front of each window title, like most other switchers do. Caelestia 3.0 already
+shows icons in the Grid layout; there the plugin makes them match your icon theme.
 
-It works with both switcher layouts, Grid and Carousel. The icons come from your icon theme,
-so they're the same ones your taskbar shows.
+So in both layouts the icons are the same ones your taskbar shows.
 
 ![The Alt+Tab switcher before and after the plugin](assets/media/alttab-before-after.png)
 
